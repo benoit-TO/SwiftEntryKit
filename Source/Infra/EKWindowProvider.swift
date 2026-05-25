@@ -81,8 +81,11 @@ final class EKWindowProvider: EntryPresenterDelegate {
             entryVC = EKRootViewController(with: self)
             entryWindow = EKWindow(with: entryVC)
             mainRollbackWindow = UIApplication.shared.keyWindow
+        } else if let existingVC = rootVC {
+            entryVC = existingVC
         } else {
-            entryVC = rootVC!
+            entryVC = EKRootViewController(with: self)
+            entryWindow = EKWindow(with: entryVC)
         }
         return entryVC
     }
